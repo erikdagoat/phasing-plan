@@ -108,7 +108,7 @@ function showMenu(group) {
   document.body.className = "menu";
   const box = el("div", "pick"), top = el("div", "top");
   if (group === "old") { const b = el("a", "back", "\u2190 All areas"); b.href = "#"; top.append(b); }
-  top.append(el("h1", "", group === "old" ? "Old \u00b7 earlier drafts" : "Phasing plan \u00b7 pick an area"));
+  top.append(el("h1", "", group === "old" ? (MENU.oldName || "Old") : "Phasing plan \u00b7 pick an area"));
   box.append(top);
   const grid = el("div", "tiles");
   MENU.items.filter(it => it.group === group).forEach(it => grid.append(tile(it)));
@@ -116,7 +116,7 @@ function showMenu(group) {
   if (group === "main" && olds.length) {
     const a = el("a", "tile old"); a.href = "#old";
     const ph = el("div", "ph"); ph.innerHTML = FOLDER; a.append(ph);
-    const tx = el("div", "tx"); tx.append(el("b", "", "Old"), el("span", "", olds.length + " earlier drafts"));
+    const tx = el("div", "tx"); tx.append(el("b", "", MENU.oldName || "Old"), el("span", "", olds.length + (olds.length === 1 ? " video" : " videos")));
     a.append(tx); grid.append(a);
   }
   box.append(grid);
